@@ -71,18 +71,18 @@ Variables in `.env` (see `.env.example`):
 
 ```
 src/
-├── app/          # Screens and navigation (Expo Router)
-├── components/   # UI components
-├── config/       # Configuration (API, legal texts, social links)
-├── data/         # HTTP client, DTOs, mappers and MockApi
-├── domain/       # Types and rules (including the planner)
-├── features/     # Feature logic
-├── i18n/         # Costa Rican Spanish strings
-├── lib/          # Utilities
-├── state/        # Global state (zustand)
-└── theme/        # Colors, typography and spacing
-e2e/              # Playwright tests
-docs/             # Plan, API integration, review and release guide
+├── app/        # Screens and navigation (Expo Router)
+├── components/ # UI components
+├── config/     # Configuration (API, legal texts, social links)
+├── data/       # HTTP client, DTOs, mappers and MockApi
+├── domain/     # Types and rules (including the planner)
+├── features/   # Feature logic
+├── i18n/       # Costa Rican Spanish strings
+├── lib/        # Utilities
+├── state/      # Global state (zustand)
+└── theme/      # Colors, typography and spacing
+e2e/            # Playwright tests
+docs/           # Plan, API integration, review and release guide
 ```
 
 ## Deployment
