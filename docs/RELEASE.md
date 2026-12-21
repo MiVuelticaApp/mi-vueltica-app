@@ -37,6 +37,8 @@ crash the installed builds. Raise `MIN_FRONTEND_VERSION` in the API only after t
 - [ ] Shared links: set `EXPO_PUBLIC_WEB_URL` (the website's domain) in EAS, and on the website (mi-vueltica-web) `APPLE_TEAM_ID`
       and `ANDROID_SHA256_CERT_FINGERPRINTS` (Play Console app signing key + EAS keystore). Then `https://<web>/vueltica/<id>`
       opens the app, or the website with the store buttons when it is not installed. `<web>/privacidad` is the privacy policy URL.
+- [ ] Crash reporting: a Sentry project (free plan), `EXPO_PUBLIC_SENTRY_DSN` in the `preview` and `production` environments,
+      and `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` (visibility "sensitive") to upload source maps.
 - [ ] Apple Developer ($99): Sign in with Apple capability on `cr.mivueltica.app`; APNs key uploaded to EAS (push).
 - [ ] Google Play ($25): new personal accounts need 20 testers for 14 days before production; use internal testing / the APK meanwhile. FCM v1 service account uploaded to EAS (push).
 - [ ] Google Cloud: Android OAuth client with the EAS keystore SHA-1, iOS client, Web client (its id is the `webClientId`).
