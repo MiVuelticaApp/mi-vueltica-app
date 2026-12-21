@@ -1,3 +1,4 @@
+import { withSentry } from '@sentry/react-native/expo';
 import type { ExpoConfig } from 'expo/config';
 
 // EAS project id (from `eas init`); push (#22) needs it for getExpoPushTokenAsync and EAS Update for its URL. Not a secret.
@@ -100,4 +101,12 @@ const config: ExpoConfig = {
   extra: { eas: { projectId } },
 };
 
-export default config;
+// Sentry source maps and debug symbols are uploaded at build time only with SENTRY_ORG, SENTRY_PROJECT and
+// SENTRY_AUTH_TOKEN (EAS environment variables): without the token the upload step would fail the build.
+// Crash reporting itself only needs EXPO_PUBLIC_SENTRY_DSN (src/lib/monitoring.ts).
+const sentry =
+  process.env.SENTRY_ORG && process.env.SENTRY_PROJECT && process.env.SENTRY_AUTH_TOKEN
+    ? { organization: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT, url: process.env.SENTRY_URL ?? 'https://sentry.io/' }
+    : null;
+
+export default sentry ? withSentry(config, sentry) : config;

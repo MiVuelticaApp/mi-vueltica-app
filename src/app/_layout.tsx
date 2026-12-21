@@ -3,6 +3,7 @@ import {
   AtkinsonHyperlegible_700Bold,
   useFonts,
 } from '@expo-google-fonts/atkinson-hyperlegible';
+import * as Sentry from '@sentry/react-native';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -17,11 +18,13 @@ import { ToastHost } from '@/components/ui/Toast';
 import { t } from '@/i18n/es-CR';
 import { Bootstrap } from '@/features/app/Bootstrap';
 import { PrivacyRecheck } from '@/features/legal/PrivacyRecheck';
+import { initMonitoring, MONITORING_ENABLED } from '@/lib/monitoring';
 import { persistOptions, queryClient } from '@/lib/queryClient';
 import { useSession } from '@/state/session';
 import { useSettings } from '@/state/settings';
 import { useAppTheme } from '@/theme/useAppTheme';
 
+initMonitoring();
 void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export const unstable_settings = { initialRouteName: '(tabs)' };
@@ -78,7 +81,7 @@ function Navigator() {
   );
 }
 
-export default function RootLayout() {
+function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({ AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_700Bold });
   const settingsHydrated = useSettings((s) => s.hydrated);
   const sessionHydrated = useSession((s) => s.hydrated);
@@ -97,3 +100,5 @@ export default function RootLayout() {
     </GestureHandlerRootView>
   );
 }
+
+export default MONITORING_ENABLED ? Sentry.wrap(RootLayout) : RootLayout;

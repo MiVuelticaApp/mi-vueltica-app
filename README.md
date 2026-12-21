@@ -67,6 +67,8 @@ Variables in `.env` (see `.env.example`):
 | `GOOGLE_IOS_URL_SCHEME` | Reversed Google iOS client id (build time only) |
 | `GOOGLE_MAPS_API_KEY` | Google Maps key for Android (build time only) |
 | `EAS_PROJECT_ID` | EAS project id, required to register the push token |
+| `EXPO_PUBLIC_SENTRY_DSN` | Sentry DSN for crash reporting in store and tester builds. Empty = off |
+| `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` | Build time only: upload source maps to Sentry (all three, or none) |
 
 ## Project structure
 
