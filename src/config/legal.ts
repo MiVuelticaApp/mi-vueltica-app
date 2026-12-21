@@ -7,9 +7,11 @@
  * The texts below describe what the app and mi-vueltica-api actually store and do; the legal owner
  * still has to review the wording, name the responsible party and confirm the retention periods.
  */
+import { WEB_URL } from './web';
+
 export const PRIVACY_VERSION = '2026-11-13';
-/** Public copy of the privacy policy for the store listings. Empty until it is published. */
-export const PRIVACY_URL = '';
+/** Public copy of the privacy policy for the store listings (mi-vueltica-web `/privacidad`). Empty without `EXPO_PUBLIC_WEB_URL`. */
+export const PRIVACY_URL = WEB_URL ? `${WEB_URL}/privacidad` : '';
 export const CONTACT_EMAIL = 'mivuelticacr@gmail.com';
 
 export interface LegalSection {
