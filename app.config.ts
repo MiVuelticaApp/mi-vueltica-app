@@ -1,5 +1,9 @@
 import type { ExpoConfig } from 'expo/config';
 
+// EAS project id (from `eas init`); push (#22) needs it for getExpoPushTokenAsync and EAS Update for its URL. Not a secret.
+// EAS_PROJECT_ID overrides it, e.g. to point a build at another EAS project.
+const projectId = process.env.EAS_PROJECT_ID ?? 'd8df3d35-8553-4d34-8611-90d729705d38';
+
 const config: ExpoConfig = {
   name: 'Mi VuelTica',
   slug: 'mi-vueltica', // must match the EAS project's slug
@@ -8,6 +12,10 @@ const config: ExpoConfig = {
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'automatic',
+  // EAS Update: an update only reaches builds with the same `version`, so bump `version` whenever native code
+  // or config changes (a new native module, a plugin, permissions); JS-only fixes ship with `eas update`.
+  runtimeVersion: { policy: 'appVersion' },
+  updates: { url: `https://u.expo.dev/${projectId}` },
   ios: {
     bundleIdentifier: 'cr.mivueltica.app',
     supportsTablet: false,
@@ -72,9 +80,7 @@ const config: ExpoConfig = {
     'expo-font',
   ],
   experiments: { typedRoutes: true },
-  // EAS project id (from `eas init`); push (#22) needs it for getExpoPushTokenAsync. Not a secret.
-  // EAS_PROJECT_ID overrides it, e.g. to point a build at another EAS project.
-  extra: { eas: { projectId: process.env.EAS_PROJECT_ID ?? 'd8df3d35-8553-4d34-8611-90d729705d38' } },
+  extra: { eas: { projectId } },
 };
 
 export default config;
