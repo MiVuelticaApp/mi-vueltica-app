@@ -14,6 +14,20 @@ Expo Go cannot run the app (expo-maps, Google / Apple sign-in), so **usability t
 (APK link from EAS on Android, ad hoc or TestFlight on iOS). Plan B from the proposal: the web build
 (`npx expo export -p web`) and the APK.
 
+## Over-the-air updates (EAS Update)
+
+Each build profile has its own channel (`development`, `preview`, `production` in `eas.json`). A JS-only fix (screens,
+texts, logic) reaches installed apps without a store review:
+
+```bash
+npx eas-cli@latest update --channel production --environment production --message "Fix ..."
+```
+
+The runtime version is the app `version` (`runtimeVersion: { policy: 'appVersion' }`), so an update only reaches builds
+with the same `version`. **Bump `version` in `app.config.ts` and make a new store build** whenever native code or config
+changes: a new library with native code, a config plugin, permissions, icons or the splash. Otherwise the update can
+crash the installed builds. Raise `MIN_FRONTEND_VERSION` in the API only after the new version is live in both stores.
+
 ## One-time setup
 
 - [ ] `npx eas-cli@latest init` (links the EAS project; it writes the project id) and set `EAS_PROJECT_ID` for builds.
