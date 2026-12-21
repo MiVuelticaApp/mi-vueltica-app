@@ -60,6 +60,7 @@ Variables in `.env` (see `.env.example`):
 | Variable | Purpose |
 |---|---|
 | `EXPO_PUBLIC_API_URL` | mi-vueltica-api base URL, without `/api/v1`. Empty = demo data |
+| `EXPO_PUBLIC_WEB_URL` | mi-vueltica-web URL. Shared links point to `<web>/vueltica/<id>` and open the app (universal links / App Links); also the privacy policy URL. Empty = `mivueltica://` links |
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Google web client id (required for Android sign-in) |
 | `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` | Google iOS client id |
 | `EXPO_PUBLIC_IS_ON_REVIEW` | `true` / `1` only in app-store review builds: shows the "QA" login link (email + password, `POST /auth/qa`) |

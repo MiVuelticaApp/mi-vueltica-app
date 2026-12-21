@@ -4,6 +4,10 @@ import type { ExpoConfig } from 'expo/config';
 // EAS_PROJECT_ID overrides it, e.g. to point a build at another EAS project.
 const projectId = process.env.EAS_PROJECT_ID ?? 'd8df3d35-8553-4d34-8611-90d729705d38';
 
+// Shared plan links (https://<web>/vueltica/<id>) open the app. The website must serve the verification files
+// (mi-vueltica-web: APPLE_TEAM_ID and ANDROID_SHA256_CERT_FINGERPRINTS). Unset: only the mivueltica:// scheme.
+const webHost = process.env.EXPO_PUBLIC_WEB_URL ? new URL(process.env.EXPO_PUBLIC_WEB_URL).host : null;
+
 const config: ExpoConfig = {
   name: 'Mi VuelTica',
   slug: 'mi-vueltica', // must match the EAS project's slug
@@ -20,6 +24,7 @@ const config: ExpoConfig = {
     bundleIdentifier: 'cr.mivueltica.app',
     supportsTablet: false,
     usesAppleSignIn: true,
+    ...(webHost ? { associatedDomains: [`applinks:${webHost}`] } : {}),
     infoPlist: {
       LSApplicationQueriesSchemes: ['comgooglemaps', 'waze', 'maps'],
       ITSAppUsesNonExemptEncryption: false,
@@ -33,6 +38,18 @@ const config: ExpoConfig = {
       monochromeImage: './assets/adaptive-foreground.png',
     },
     predictiveBackGestureEnabled: false,
+    ...(webHost
+      ? {
+          intentFilters: [
+            {
+              action: 'VIEW',
+              autoVerify: true,
+              data: [{ scheme: 'https', host: webHost, pathPrefix: '/vueltica/' }],
+              category: ['BROWSABLE', 'DEFAULT'],
+            },
+          ],
+        }
+      : {}),
     // Foreground location only (NFR-15).
     blockedPermissions: ['android.permission.ACCESS_BACKGROUND_LOCATION'],
   },

@@ -34,6 +34,9 @@ crash the installed builds. Raise `MIN_FRONTEND_VERSION` in the API only after t
 - [ ] EAS environment variables (per environment, at expo.dev): `EXPO_PUBLIC_API_URL` (deployed API), `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`,
       `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`, `GOOGLE_IOS_URL_SCHEME`, `GOOGLE_MAPS_API_KEY`, `EAS_PROJECT_ID`.
       Without `EXPO_PUBLIC_API_URL` the build runs on the offline demo data.
+- [ ] Shared links: set `EXPO_PUBLIC_WEB_URL` (the website's domain) in EAS, and on the website (mi-vueltica-web) `APPLE_TEAM_ID`
+      and `ANDROID_SHA256_CERT_FINGERPRINTS` (Play Console app signing key + EAS keystore). Then `https://<web>/vueltica/<id>`
+      opens the app, or the website with the store buttons when it is not installed. `<web>/privacidad` is the privacy policy URL.
 - [ ] Apple Developer ($99): Sign in with Apple capability on `cr.mivueltica.app`; APNs key uploaded to EAS (push).
 - [ ] Google Play ($25): new personal accounts need 20 testers for 14 days before production; use internal testing / the APK meanwhile. FCM v1 service account uploaded to EAS (push).
 - [ ] Google Cloud: Android OAuth client with the EAS keystore SHA-1, iOS client, Web client (its id is the `webClientId`).
