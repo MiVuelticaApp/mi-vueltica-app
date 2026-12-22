@@ -12,7 +12,7 @@ Everything runs against `MockApi` (`src/data/mock`) behind the `MiVuelticaApi` i
 ## Assumptions / deviations
 - **Dates**: Figma says "Viernes 24 de octubre" but 24 Oct 2026 is a Saturday; dates are formatted from the real calendar ("Sábado 24 de octubre"). Seed events are relative to the fake clock.
 - **Votes needed**: rules are followed literally (author level >= 3 needs 3 votes). Ana (level 3) therefore shows "0 de 3 votos" after submitting, not "0 de 5" (PLAN N1). Her seeded pending "Feria de emprendedores UCR" is 2 of 3. José A.'s identically named plan sits in the moderation queue (3 of 5).
-- Seed: 20 published plans within 5 km (14 free, 18 eligible for students), 40+ plans in total, 4 new + 2 reported moderation items. The reported "Parque del Este · mirador" is hidden (3 reports); "Museo de los Niños" has 2 reports. Reports queue threshold: >= 2 reports.
+- Seed: 37 published plans in the default radius of 300 km (27 free, 22 eligible for students), of which 20 are within 5 km (14 free, 18 for students), 4 new + 2 reported moderation items. The reported "Parque del Este · mirador" is hidden (3 reports); "Museo de los Niños" has 2 reports. Reports queue threshold: >= 2 reports.
 - "Cerca de mí" (Lista) applies the distance limit; turning it off shows all provinces. The map always applies it.
 - Search (19) is its own route `/buscar` (same filters). Name-only matching so "museo" gives 2 results.
 - Sheets: native `formSheet` with detents; on web a transparent modal drawn by `Sheet` (web is a test target only). Web tab bar is a JS bar; native uses `NativeTabs`.

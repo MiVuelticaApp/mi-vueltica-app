@@ -121,7 +121,7 @@ test('MO3 Ocultar vueltica on a reported plan hides it from the map once the maj
   await startSignedIn(page);
   await openMap(page);
   await expect(page.getByTestId('map.pin.v-ninos')).toBeVisible();
-  await expect(page.getByTestId('map.results.title').last()).toHaveText('20 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.title').last()).toHaveText('37 planes de hasta ₡5.000');
   await simulate(page, { kind: 'votes', vuelticaId: 'v-ninos', count: 2, choice: 'for' });
   await tab(page, 'profile').click();
   await page.getByTestId('profile.moderation').click();
@@ -132,7 +132,7 @@ test('MO3 Ocultar vueltica on a reported plan hides it from the map once the maj
   await expect(page.getByTestId('mod.thanks.v-ninos')).toBeVisible();
   await page.goBack();
   await openMap(page);
-  await expect(page.getByTestId('map.results.title').last()).toHaveText('19 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.title').last()).toHaveText('36 planes de hasta ₡5.000');
   await expect(page.getByTestId('map.pin.v-ninos')).toHaveCount(0);
 });
 
@@ -154,6 +154,6 @@ test('MO4 community votes publish a pending plan: author gets +10 and the plan a
   await tab(page, 'profile').click();
   await expect(page.getByTestId('profile.points')).toContainText('182 puntos');
   await openMap(page);
-  await expect(page.getByTestId('map.results.title').last()).toHaveText('21 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.title').last()).toHaveText('38 planes de hasta ₡5.000');
   await expect(page.getByTestId('map.pin.v-feria-ana')).toBeVisible();
 });

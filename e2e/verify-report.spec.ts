@@ -46,7 +46,7 @@ test('V2 three "Más de ₡5.000" answers hide the plan from the map', async ({ 
   await startSignedIn(page);
   await openMap(page);
   await expect(page.getByTestId('map.pin.v-zoo')).toBeVisible();
-  await expect(page.getByTestId('map.results.title').last()).toHaveText('20 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.title').last()).toHaveText('37 planes de hasta ₡5.000');
   // one real verification from Ana (level 3: price counts) + two from other people
   await openDetail(page, 'v-zoo');
   await page.getByTestId('detail.verify.changed').click();
@@ -57,7 +57,7 @@ test('V2 three "Más de ₡5.000" answers hide the plan from the map', async ({ 
   await simulate(page, { kind: 'verifications', vuelticaId: 'v-zoo', count: 2, pricePaid: 'mas5000' });
   await page.goto('/');
   await expect(page.getByTestId('map.results')).toBeVisible();
-  await expect(page.getByTestId('map.results.title')).toHaveText('19 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.title')).toHaveText('36 planes de hasta ₡5.000');
   await expect(page.getByTestId('map.pin.v-zoo')).toHaveCount(0);
 });
 
@@ -65,7 +65,7 @@ test('V2b fewer than 3 matching answers do not hide the plan', async ({ page }) 
   await start(page);
   await simulate(page, { kind: 'verifications', vuelticaId: 'v-zoo', count: 2, pricePaid: 'mas5000' });
   await page.goto('/');
-  await expect(page.getByTestId('map.results.title')).toHaveText('20 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.title')).toHaveText('37 planes de hasta ₡5.000');
   await expect(page.getByTestId('map.pin.v-zoo')).toBeVisible();
 });
 
@@ -83,7 +83,7 @@ test('V3 the same person cannot verify a plan twice in a day (no points farming,
   // still visible on the map: one person is not "3 people"
   await page.waitForTimeout(250);
   await page.goto('/');
-  await expect(page.getByTestId('map.results.title')).toHaveText('20 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.title')).toHaveText('37 planes de hasta ₡5.000');
   expect(await points(page)).toBe(174);
 });
 
@@ -129,7 +129,7 @@ test('R2 three reports hide the plan and queue it in Moderación › Reportadas'
   await expect(page.getByTestId('report.sheet')).toHaveCount(0);
   await simulate(page, { kind: 'reports', vuelticaId: 'v-zoo', count: 2, reason: 'noGratis' });
   await openMap(page);
-  await expect(page.getByTestId('map.results.title').last()).toHaveText('19 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.title').last()).toHaveText('36 planes de hasta ₡5.000');
   await expect(page.getByTestId('map.pin.v-zoo')).toHaveCount(0);
   await tab(page, 'profile').click();
   await page.getByTestId('profile.moderation').click();

@@ -20,27 +20,27 @@ test('E1 first launch -> welcome -> "Permitir ubicación" -> map with user locat
   await expect(page.getByTestId('map.results')).toBeVisible();
 });
 
-test('M1 results card "20 planes de hasta ₡5.000 · 14 gratis" opens Lista', async ({ page }) => {
+test('M1 results card "37 planes de hasta ₡5.000 · 27 gratis" opens Lista', async ({ page }) => {
   await start(page);
-  await expect(page.getByTestId('map.results.title')).toHaveText('20 planes de hasta ₡5.000');
-  await expect(page.getByTestId('map.results.subtitle')).toHaveText('14 gratis');
+  await expect(page.getByTestId('map.results.title')).toHaveText('37 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.subtitle')).toHaveText('27 gratis');
   await page.getByTestId('map.results').click();
   await expect(page.getByTestId('list.screen')).toBeVisible();
 });
 
-test('M2 Estudiantes chip -> "18 planes para estudiantes" and "Filtros · 1"', async ({ page }) => {
+test('M2 Estudiantes chip -> "22 planes para estudiantes" and "Filtros · 1"', async ({ page }) => {
   await start(page);
   const chip = page.getByTestId('map.chip.students');
   const bgBefore = await chip.evaluate((e) => getComputedStyle(e).backgroundColor);
   await chip.click();
-  await expect(page.getByTestId('map.results.title')).toHaveText('18 planes para estudiantes');
+  await expect(page.getByTestId('map.results.title')).toHaveText('22 planes para estudiantes');
   await expect(page.getByTestId('map.chip.filters')).toContainText('Filtros · 1');
   // selected chips are filled with the brand colour (differs from the unselected glass fill, in both themes)
   await expect(chip).not.toHaveCSS('background-color', bgBefore);
   await expect(chip).toHaveCSS('background-color', await page.evaluate(() => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'rgb(157, 182, 255)' : 'rgb(27, 60, 140)')));
   // toggling it off restores the unfiltered card
   await page.getByTestId('map.chip.students').click();
-  await expect(page.getByTestId('map.results.title')).toHaveText('20 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.title')).toHaveText('37 planes de hasta ₡5.000');
   await expect(page.getByTestId('map.chip.filters')).toHaveAttribute('aria-label', 'Filtros');
 });
 

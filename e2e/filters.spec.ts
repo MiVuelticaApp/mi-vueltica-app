@@ -10,15 +10,15 @@ const flip = (page: import('@playwright/test').Page, id: string) => page.getByTe
 test('F1 sheet shows a live count; applying returns to the map with the filter active', async ({ page }) => {
   await start(page);
   await openFilters(page);
-  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 20 resultados');
+  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 37 resultados');
   await flip(page, 'filters.students');
-  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 18 resultados');
+  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 22 resultados');
   await page.getByTestId('filters.price.gratis').click();
-  await expect(page.getByTestId('filters.apply')).not.toHaveAttribute('aria-label', 'Mostrar 18 resultados');
+  await expect(page.getByTestId('filters.apply')).not.toHaveAttribute('aria-label', 'Mostrar 22 resultados');
   await page.getByTestId('filters.price.hasta5000').click();
-  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 18 resultados');
+  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 22 resultados');
   await page.getByTestId('filters.apply').click();
-  await expect(page.getByTestId('map.results.title').last()).toHaveText('18 planes para estudiantes');
+  await expect(page.getByTestId('map.results.title').last()).toHaveText('22 planes para estudiantes');
   await expect(page.getByTestId('map.chip.filters').last()).toHaveAttribute('aria-label', 'Filtros · 1');
   await expect(page.getByTestId('map.chip.students').last()).toHaveCSS('background-color', await page.evaluate(() => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'rgb(157, 182, 255)' : 'rgb(27, 60, 140)')));
 });
@@ -30,21 +30,21 @@ test('F2 "Limpiar" resets the draft', async ({ page }) => {
   await flip(page, 'filters.wheelchair');
   await page.getByTestId('filters.type.evento').click(); // toggles Eventos off -> only Lugares
   await page.getByTestId('filters.distance').fill('2');
-  await expect(page.getByTestId('filters.apply')).not.toHaveAttribute('aria-label', 'Mostrar 20 resultados');
+  await expect(page.getByTestId('filters.apply')).not.toHaveAttribute('aria-label', 'Mostrar 37 resultados');
   await page.getByTestId('filters.clear').click();
-  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 20 resultados');
+  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 37 resultados');
   await expect(page.getByTestId('filters.students')).not.toBeChecked();
   await expect(page.getByTestId('filters.wheelchair')).not.toBeChecked();
-  await expect(page.getByTestId('filters.distance.value')).toHaveText('5 km');
+  await expect(page.getByTestId('filters.distance.value')).toHaveText('300 km');
 });
 
 test('F3 date filter: Hoy and Fin de semana keep only the matching events', async ({ page }) => {
   await start(page);
   await openFilters(page);
   await page.getByTestId('filters.date.hoy').click();
-  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 12 resultados'); // 11 places + 1 event today
+  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 24 resultados'); // 23 places + 1 event today
   await page.getByTestId('filters.date.weekend').click();
-  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 14 resultados'); // 11 places + 3 events on Sat/Sun
+  await expect(page.getByTestId('filters.apply')).toHaveAttribute('aria-label', 'Mostrar 27 resultados'); // 23 places + 4 events on Sat/Sun
   await page.getByTestId('filters.apply').click();
   await expect(page.getByTestId('map.chip.filters').last()).toHaveAttribute('aria-label', 'Filtros · 1');
   await openList(page);

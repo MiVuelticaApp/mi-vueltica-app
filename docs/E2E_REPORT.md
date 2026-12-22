@@ -111,3 +111,7 @@ All five bugs are fixed and their tests are normal tests again (no `test.fail` l
 - B3 `ImageMap` derives the tap point from client coordinates when `locationX/Y` are missing and ignores non-finite values; `useClusters` returns nothing for non-finite bounds/zoom.
 - B4 `useVuelticaDetail` falls back to cached list/saved/recent data when offline.
 - B5 root cause: the errored (offline) saved/list query refetched on every mount, flipping the screen between skeleton and offline view forever (Guardados rendered thousands of times). Fix: `retryOnMount: false` default, and everything is invalidated once when the connection returns.
+
+## Update: default radius of 300 km
+The distance filter now defaults to 300 km (it was 5 km), so the counts in the table above changed: M1 shows 37 plans / 27 gratis, M2 22 plans for students and S1 4 results. The specs have the current numbers, taken from the seed.
+- L1 found an app bug: Lista replayed its skeleton after closing a plan, and not when the tab was picked again. `lista.tsx` looked for the open modal in Expo Router's `__root` navigator instead of the stack that holds `(tabs)`. Fixed; L1b covers closing a plan.
