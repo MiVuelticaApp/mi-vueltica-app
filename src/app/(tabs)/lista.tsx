@@ -29,18 +29,14 @@ export default function ListaScreen() {
   useFocusEffect(
     useCallback(() => {
       // Coming back from a modal: keep the list as it was instead of replaying the skeleton.
-      if (coveredByModal.current) {
-        coveredByModal.current = false;
-        setSkeleton(false);
-        return;
-      }
-      setSkeleton(true);
-      const tm = setTimeout(() => setSkeleton(false), 1000);
+      const replay = !coveredByModal.current;
+      coveredByModal.current = false;
+      setSkeleton(replay);
+      const tm = replay ? setTimeout(() => setSkeleton(false), 1000) : undefined;
       return () => {
         clearTimeout(tm);
-        const nav = navRef.current;
-        const root = nav.getParent()?.getParent() ?? nav.getParent();
-        const routes = root?.getState()?.routes;
+        // The stack that holds "(tabs)" and the modals; Expo Router has its own "__root" navigator above it.
+        const routes = navRef.current.getParent()?.getState()?.routes;
         coveredByModal.current = !!routes && routes[routes.length - 1]?.name !== '(tabs)';
       };
     }, []),
