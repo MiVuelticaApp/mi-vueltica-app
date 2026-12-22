@@ -29,10 +29,10 @@ test('first launch shows the welcome screen and "Permitir ubicación" opens the 
   await expect(page.getByTestId('tabs.map')).toBeVisible();
 });
 
-test('map results card shows the counts from the design', async ({ page }) => {
+test('map results card shows the counts of the demo data', async ({ page }) => {
   await start(page);
-  await expect(page.getByTestId('map.results.title')).toHaveText('20 planes de hasta ₡5.000');
-  await expect(page.getByTestId('map.results.subtitle')).toHaveText('14 gratis');
+  await expect(page.getByTestId('map.results.title')).toHaveText('37 planes de hasta ₡5.000');
+  await expect(page.getByTestId('map.results.subtitle')).toHaveText('27 gratis');
 });
 
 test('guest saves a plan: login gate returns to the plan and saves it', async ({ page }) => {
